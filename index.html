@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ইসলামিক ইভেন্টস কাউন্টডাউন</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #0c2461, #1e3799);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        header {
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            color: #fad390;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #81ecec;
+            margin-bottom: 30px;
+        }
+        
+        .countdown-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px 20px;
+            width: 220px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .countdown-box:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .event-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #ffdd59;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .event-date {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #78e08f;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .time-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: rgba(0, 0, 0, 0.3);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            color: #fad390;
+        }
+        
+        .time-label {
+            font-size: 0.8rem;
+            color: #81ecec;
+        }
+        
+        .message-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border-left: 5px solid #ff793f;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px rgba(255, 121, 63, 0.7);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(255, 121, 63, 0.9);
+            }
+        }
+        
+        .message {
+            font-size: 1.8rem;
+            line-height: 1.6;
+            color: #ffdd59;
+            text-shadow: 0 0 5px rgba(255, 221, 89, 0.5);
+        }
+        
+        .share-section {
+            margin: 40px 0;
+        }
+        
+        .share-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #81ecec;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .share-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #1e3799;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .share-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .share-button.facebook {
+            background: #3b5998;
+        }
+        
+        .share-button.whatsapp {
+            background: #25D366;
+        }
+        
+        .share-button.twitter {
+            background: #1DA1F2;
+        }
+        
+        .share-button.copy {
+            background: #6c5ce7;
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            color: #81ecec;
+            font-size: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.4rem;
+            }
+            
+            .countdown-box {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .share-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .share-button {
+                width: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>ইসলামিক ইভেন্টস কাউন্টডাউন</h1>
+            <div class="subtitle">পবিত্র দিনগুলোর জন্য অপেক্ষার তালিকা</div>
+        </header>
+        
+        <div class="countdown-container">
+            <div class="countdown-box" id="shab-e-barat">
+                <div class="event-name">শবেবরাত</div>
+                <div class="event-date">04/02/2026</div>
+                <div class="countdown">
+                    <div class="time-unit">
+                        <div class="time-value" id="shab-days">0</div>
+                        <div class="time-label">দিন</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="shab-hours">0</div>
+                        <div class="time-label">ঘন্টা</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="shab-minutes">0</div>
+                        <div class="time-label">মিনিট</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="shab-seconds">0</div>
+                        <div class="time-label">সেকেন্ড</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="countdown-box" id="roza">
+                <div class="event-name">রোজা</div>
+                <div class="event-date">18/02/2026</div>
+                <div class="countdown">
+                    <div class="time-unit">
+                        <div class="time-value" id="roza-days">0</div>
+                        <div class="time-label">দিন</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="roza-hours">0</div>
+                        <div class="time-label">ঘন্টা</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="roza-minutes">0</div>
+                        <div class="time-label">মিনিট</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="roza-seconds">0</div>
+                        <div class="time-label">সেকেন্ড</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="countdown-box" id="eid-ul-fitr">
+                <div class="event-name">ঈদুল ফিতর</div>
+                <div class="event-date">21/03/2026</div>
+                <div class="countdown">
+                    <div class="time-unit">
+                        <div class="time-value" id="fitr-days">0</div>
+                        <div class="time-label">দিন</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="fitr-hours">0</div>
+                        <div class="time-label">ঘন্টা</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="fitr-minutes">0</div>
+                        <div class="time-label">মিনিট</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="fitr-seconds">0</div>
+                        <div class="time-label">সেকেন্ড</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="countdown-box" id="eid-ul-azha">
+                <div class="event-name">ঈদুল আযহা</div>
+                <div class="event-date">18/05/2026</div>
+                <div class="countdown">
+                    <div class="time-unit">
+                        <div class="time-value" id="azha-days">0</div>
+                        <div class="time-label">দিন</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="azha-hours">0</div>
+                        <div class="time-label">ঘন্টা</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="azha-minutes">0</div>
+                        <div class="time-label">মিনিট</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="azha-seconds">0</div>
+                        <div class="time-label">সেকেন্ড</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="message-box">
+            <div class="message">
+                রমজান মাসের খবর অন্যকে পৌঁছে দিলে জাহান্নামের আগুন হারাম হয়ে যায়..!!
+            </div>
+        </div>
+        
+        <div class="share-section">
+            <div class="share-title">এই পেজটি শেয়ার করুন</div>
+            <div class="share-buttons">
+                <button class="share-button facebook" id="share-fb">
+                    <i class="fab fa-facebook-f"></i>
+                    Facebook
+                </button>
+                <button class="share-button whatsapp" id="share-wa">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp
+                </button>
+                <button class="share-button twitter" id="share-twitter">
+                    <i class="fab fa-twitter"></i>
+                    Twitter
+                </button>
+                <button class="share-button copy" id="copy-link">
+                    <i class="far fa-copy"></i>
+                    লিংক কপি করুন
+                </button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© ২০২৫ ইসলামিক ইভেন্টস কাউন্টডাউন | তারিখগুলো চাঁদ দেখা সাপেক্ষে পরিবর্তন হতে পারে</p>
+        </footer>
+    </div>
+
+    <script>
+        // Event dates (format: MM/DD/YYYY)
+        const events = [
+            {
+                id: 'shab',
+                name: 'শবেবরাত',
+                date: new Date('2026-02-04'),
+                daysEl: document.getElementById('shab-days'),
+                hoursEl: document.getElementById('shab-hours'),
+                minutesEl: document.getElementById('shab-minutes'),
+                secondsEl: document.getElementById('shab-seconds')
+            },
+            {
+                id: 'roza',
+                name: 'রোজা',
+                date: new Date('2026-02-18'),
+                daysEl: document.getElementById('roza-days'),
+                hoursEl: document.getElementById('roza-hours'),
+                minutesEl: document.getElementById('roza-minutes'),
+                secondsEl: document.getElementById('roza-seconds')
+            },
+            {
+                id: 'fitr',
+                name: 'ঈদুল ফিতর',
+                date: new Date('2026-03-21'),
+                daysEl: document.getElementById('fitr-days'),
+                hoursEl: document.getElementById('fitr-hours'),
+                minutesEl: document.getElementById('fitr-minutes'),
+                secondsEl: document.getElementById('fitr-seconds')
+            },
+            {
+                id: 'azha',
+                name: 'ঈদুল আযহা',
+                date: new Date('2026-05-18'),
+                daysEl: document.getElementById('azha-days'),
+                hoursEl: document.getElementById('azha-hours'),
+                minutesEl: document.getElementById('azha-minutes'),
+                secondsEl: document.getElementById('azha-seconds')
+            }
+        ];
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            
+            events.forEach(event => {
+                const timeLeft = event.date.getTime() - now;
+                
+                if (timeLeft > 0) {
+                    const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                    
+                    event.daysEl.textContent = days;
+                    event.hoursEl.textContent = hours.toString().padStart(2, '0');
+                    event.minutesEl.textContent = minutes.toString().padStart(2, '0');
+                    event.secondsEl.textContent = seconds.toString().padStart(2, '0');
+                } else {
+                    event.daysEl.textContent = '০';
+                    event.hoursEl.textContent = '০০';
+                    event.minutesEl.textContent = '০০';
+                    event.secondsEl.textContent = '০০';
+                    
+                    // Highlight the event if it's today or passed
+                    const eventBox = document.getElementById(event.id === 'shab' ? 'shab-e-barat' : 
+                                                           event.id === 'roza' ? 'roza' : 
+                                                           event.id === 'fitr' ? 'eid-ul-fitr' : 'eid-ul-azha');
+                    if (Math.abs(timeLeft) < 24 * 60 * 60 * 1000) { // Within 24 hours
+                        eventBox.style.background = 'rgba(255, 107, 107, 0.2)';
+                        eventBox.style.border = '2px solid #ff6b6b';
+                    }
+                }
+            });
+        }
+        
+        // Initial call
+        updateCountdown();
+        
+        // Update every second
+        setInterval(updateCountdown, 1000);
+        
+        // Share functionality
+        const shareTitle = 'ইসলামিক ইভেন্টস কাউন্টডাউন';
+        const shareText = 'ইসলামিক গুরুত্বপূর্ণ দিনগুলোর কাউন্টডাউন দেখুন: শবেবরাত, রমজান, ঈদুল ফিতর ও ঈদুল আযহা';
+        const shareUrl = window.location.href;
+        
+        document.getElementById('share-fb').addEventListener('click', () => {
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+            window.open(url, '_blank', 'width=600,height=400');
+        });
+        
+        document.getElementById('share-wa').addEventListener('click', () => {
+            const url = `https://wa.me/?text=${encodeURIComponent(shareTitle + ': ' + shareUrl)}`;
+            window.open(url, '_blank');
+        });
+        
+        document.getElementById('share-twitter').addEventListener('click', () => {
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+            window.open(url, '_blank', 'width=600,height=400');
+        });
+        
+        document.getElementById('copy-link').addEventListener('click', () => {
+            navigator.clipboard.writeText(shareUrl).then(() => {
+                const copyBtn = document.getElementById('copy-link');
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="fas fa-check"></i> লিংক কপি হয়েছে!';
+                copyBtn.style.background = '#00b894';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.style.background = '#6c5ce7';
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        });
+    </script>
+</body>
+</html>
